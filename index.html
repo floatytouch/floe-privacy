@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floe - Privacy Policy / Chính sách quyền riêng tư</title>
+<meta name="description" content="Privacy Policy for Floe (Minimalist Launcher - Floe, tech.vietbyte.floelauncher), an Android launcher by VietByte.">
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; background: #f6f4ef; color: #151619; font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.02em; }
+  h2 { font-size: 1.22rem; margin: 32px 0 8px; }
+  p, li { color: #1d1f23; }
+  .muted { color: #555963; font-size: 0.95rem; }
+  hr { border: 0; border-top: 1px solid #dedad0; margin: 48px 0; }
+  a { color: #9e3d22; }
+  ul { padding-left: 1.25em; }
+  li { margin-bottom: 7px; }
+  code { font-size: 0.9em; background: #ebe7dd; padding: 1px 5px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.94rem; margin: 14px 0; }
+  th, td { border: 1px solid #dad6cc; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #ece8de; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0b0c0e; color: #f2f2ee; }
+    p, li { color: #d8d8d4; }
+    .muted { color: #9ea0a6; }
+    hr { border-top-color: #25272c; }
+    a { color: #e2876b; }
+    code { background: #181a1f; color: #f2f2ee; }
+    th, td { border-color: #262930; }
+    th { background: #15171c; }
+  }
+  @media (max-width: 520px) { table { font-size: 0.85rem; } th, td { padding: 6px; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Floe Privacy Policy</h1>
+<p class="muted">Last updated: 25 December 2026 &middot; App: Floe / Minimalist Launcher - Floe (<code>tech.vietbyte.floelauncher</code>) &middot; Developer: VietByte &middot; <a href="#vi">Tiếng Việt bên dưới</a></p>
+
+<p>Floe is an offline-first minimalist home screen launcher for Android. This policy explains what information the app accesses on your phone, which optional features make a network connection, and what choices you have. The short version: VietByte runs no backend server for Floe, requires no user account, displays no ads, and includes no analytics, crash-reporting, or advertising SDKs. Your app list, home layout, notification digest, calendar readout, and step count stay on your phone.</p>
+
+<h2>1. Information kept on your phone (never sent off your device)</h2>
+<ul>
+  <li><strong>Installed launchable apps and home layout:</strong> To work as your home screen and app drawer, Floe reads the list of launchable apps on your phone (including Android Work Profile and cloned apps) using Android's standard <code>LauncherApps</code> API and a narrow <code>MAIN</code>/<code>LAUNCHER</code> intent query. Floe never requests the broad <code>QUERY_ALL_PACKAGES</code> permission. Your pinned apps, custom app names, hidden-app choices, chosen preset, and Focus timer state are saved only in the app's private storage on your phone.</li>
+  <li><strong>Optional Notification Digest and Now Playing</strong> (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>): Off by default. Only if you turn it on after reading the in-app disclosure, Floe classifies incoming notifications on your phone so promotional clutter folds into a quiet local inbox while phone calls, alarms, ongoing tasks, and direct messages from real people pass straight through. When enabled, presets with a music line also read the current track title from Android's <code>MediaSessionManager</code>. Notification text is processed strictly on your phone, is never written to logs, and is never transmitted over the internet.</li>
+  <li><strong>Optional Next Calendar Event</strong> (<code>READ_CALENDAR</code>): Off by default. Only if you turn on a calendar line, Floe reads the title and start time of your next upcoming calendar event on your phone to show one quiet text line on Home. Floe never modifies your calendar and never sends calendar data off your phone.</li>
+  <li><strong>Optional Daily Step Count</strong> (<code>ACTIVITY_RECOGNITION</code>): Off by default. Only if you turn on a step-count line, Floe reads your phone's hardware step-counter sensor to show daily steps on presets that include them. Step counts stay on your phone.</li>
+  <li><strong>Optional Biometric App Lock</strong> (<code>USE_BIOMETRIC</code>): If you lock an app inside Floe, authentication runs through Android's system <code>BiometricPrompt</code> or device screen lock. Your fingerprint or face data never leaves your phone's secure hardware and is never seen by Floe. App lock applies to launches initiated from Floe.</li>
+  <li><strong>Optional Accessibility gesture helper</strong> (<code>BIND_ACCESSIBILITY_SERVICE</code>): Where included in your build and explicitly turned on after the in-app consent screen, Floe uses Android's Accessibility global actions solely to lock the screen when you double-tap empty space on Home (<code>GLOBAL_ACTION_LOCK_SCREEN</code>) or expand the notification shade on swipe-down when a phone restricts the standard panel call (<code>GLOBAL_ACTION_NOTIFICATIONS</code>). The service does not retrieve window content, subscribes to zero screen events, reads no screen text, passwords, or personal data, and never collects or shares any data.</li>
+</ul>
+
+<h2>2. Permissions summary</h2>
+<table>
+  <tr><th>Permission</th><th>Required?</th><th>Why Floe uses it</th></tr>
+  <tr><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>Manifest (used only by optional weather &amp; Play Billing)</td><td>Fetch optional local weather forecasts and verify or restore a Google Play Billing Pro purchase. The launcher works offline without network access.</td></tr>
+  <tr><td><code>com.android.vending.BILLING</code></td><td>Manifest</td><td>One-time optional Floe Pro Lifetime purchase and purchase restoration through Google Play.</td></tr>
+  <tr><td><code>REQUEST_DELETE_PACKAGES</code></td><td>Manifest</td><td>Open Android's standard system confirmation dialog when you choose Uninstall from an app's long-press menu.</td></tr>
+  <tr><td><code>USE_BIOMETRIC</code></td><td>Optional feature</td><td>System biometric prompt when opening an app you chose to lock inside Floe.</td></tr>
+  <tr><td><code>POST_NOTIFICATIONS</code></td><td>Optional runtime (Android 13+)</td><td>Post a local reminder when a 25-minute Focus timer session finishes.</td></tr>
+  <tr><td><code>ACCESS_COARSE_LOCATION</code></td><td>Optional runtime</td><td>Determine approximate city-level coordinates if you choose automatic local weather instead of typing a city manually. Floe never asks for precise (<code>ACCESS_FINE_LOCATION</code>) or background (<code>ACCESS_BACKGROUND_LOCATION</code>) location.</td></tr>
+  <tr><td><code>ACTIVITY_RECOGNITION</code></td><td>Optional runtime (Android 10+)</td><td>Read the hardware step counter on presets showing daily steps (on-device only).</td></tr>
+  <tr><td><code>READ_CALENDAR</code></td><td>Optional runtime</td><td>Show the next upcoming calendar event on presets with a schedule line (on-device only).</td></tr>
+  <tr><td><code>BIND_NOTIFICATION_LISTENER_SERVICE</code></td><td>Optional special access</td><td>Power the on-device Notification Digest and active music title line when you explicitly enable Notification Access.</td></tr>
+  <tr><td><code>BIND_ACCESSIBILITY_SERVICE</code></td><td>Optional special access (when present)</td><td>Perform double-tap screen lock and swipe-down notification-shade actions after explicit in-app consent, without reading screen content.</td></tr>
+</table>
+<p>Floe never asks for contacts, camera, microphone, photos/media files, SMS, call logs, or usage-statistics access. Declining any optional permission never breaks the home screen; that individual data line or shortcut simply stays off.</p>
+
+<h2>3. Network connections and data sent off your phone</h2>
+<p>Floe has no VietByte server. Only two features ever connect to the internet:</p>
+<ul>
+  <li><strong>Optional Weather Forecast:</strong> Only when you turn on a weather line on Home, Floe makes an encrypted HTTPS request directly to a weather forecast provider using either the city name you entered or, if you granted <code>ACCESS_COARSE_LOCATION</code>, your approximate (coarse) coordinates, solely to retrieve current local weather conditions and cache them on your phone. No user account, advertising ID, or persistent device identifier is attached. As with any HTTPS request, the weather service sees the request's IP address and the city or coarse coordinates needed to return the forecast.</li>
+  <li><strong>Google Play Billing:</strong> Displaying the regional price of Floe Pro, completing the one-time purchase, and restoring purchases run through the Google Play Store app and Google Play Billing library under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. VietByte never sees your payment card or billing details. Floe caches only your resulting Pro entitlement locally so your unlocked presets keep working offline.</li>
+</ul>
+
+<h2>4. Advertising, analytics, and data sharing</h2>
+<p>Floe displays zero advertisements, contains no advertising or analytics SDKs, creates no user profiles, and uses no cloud AI. We do not sell your personal information and do not share user data with third parties for advertising or marketing.</p>
+
+<h2>5. Security</h2>
+<p>All network traffic for optional weather requests and Google Play Billing uses HTTPS/TLS encryption in transit. Local preferences and layout files stay inside Android's sandboxed app storage on your device.</p>
+
+<h2 id="deletion">6. Your choices and deleting your data</h2>
+<ul>
+  <li><strong>Revoke permissions at any time:</strong> You can turn off Location, Calendar, Physical Activity, Notifications, Notification Access, or Accessibility for Floe in Android Settings whenever you like.</li>
+  <li><strong>Delete all local app data:</strong> Open <code>Android Settings &gt; Apps &gt; Floe &gt; Storage &gt; Clear storage</code>, or uninstall Floe. Either action immediately deletes your saved layout, hidden-app list, cached weather, and local notification digest from your phone.</li>
+  <li><strong>Server data deletion:</strong> Because Floe has no user accounts and VietByte operates no server database storing personal or device-linked records for Floe, there is no remote profile held by VietByte to delete. Purchase history and refunds on Google Play are managed directly in your Google Play account. If you have any privacy question or request, email <a href="mailto:admin@vietbyte.tech?subject=Floe%20privacy%20request">admin@vietbyte.tech</a>.</li>
+</ul>
+
+<h2>7. Children</h2>
+<p>Floe is a general-audience home screen utility not directed at children under 13, and we do not knowingly collect personal information from children.</p>
+
+<h2>8. Changes to this policy</h2>
+<p>If we update this policy, we will publish the revised version at this URL with an updated date before material changes take effect in a new app release.</p>
+
+<h2>9. Contact</h2>
+<p>VietByte &middot; Email: <a href="mailto:admin@vietbyte.tech">admin@vietbyte.tech</a></p>
+
+<hr>
+
+<h1 id="vi" lang="vi">Chính sách quyền riêng tư của Floe</h1>
+<p class="muted" lang="vi">Cập nhật lần cuối: 25 tháng 12 năm 2026 &middot; Ứng dụng: Floe / Minimalist Launcher - Floe (<code>tech.vietbyte.floelauncher</code>) &middot; Nhà phát triển: VietByte</p>
+
+<p lang="vi">Floe là màn hình chính (launcher) tối giản, ưu tiên hoạt động ngoại tuyến trên Android. Chính sách này giải thích ứng dụng đọc dữ liệu nào trên điện thoại của bạn, tính năng tùy chọn nào kết nối mạng và quyền kiểm soát của bạn. Tóm tắt: VietByte không vận hành máy chủ riêng cho Floe, không yêu cầu tài khoản, không hiển thị quảng cáo và không tích hợp SDK phân tích, báo lỗi hay quảng cáo. Danh sách ứng dụng, bố cục màn hình chính, hộp gom thông báo, lịch hẹn và số bước chân đều nằm trên điện thoại của bạn.</p>
+
+<h2 lang="vi">1. Dữ liệu chỉ lưu và xử lý ngay trên điện thoại</h2>
+<ul lang="vi">
+  <li><strong>Danh sách ứng dụng và bố cục màn hình chính:</strong> Để hiển thị màn hình chính và ngăn kéo ứng dụng, Floe đọc danh sách các ứng dụng có thể mở trên máy (bao gồm Work Profile và ứng dụng nhân bản) qua <code>LauncherApps</code> cùng bộ lọc <code>MAIN</code>/<code>LAUNCHER</code>; Floe không bao giờ xin quyền rộng <code>QUERY_ALL_PACKAGES</code>. Các ứng dụng đã ghim, tên đổi riêng, danh sách ẩn, preset đang chọn và trạng thái đồng hồ Focus chỉ được lưu trong bộ nhớ riêng của Floe trên máy.</li>
+  <li><strong>Gom thông báo và dòng nhạc đang phát (tùy chọn,</strong> <code>BIND_NOTIFICATION_LISTENER_SERVICE</code><strong>):</strong> Mặc định tắt. Chỉ khi bạn đọc màn hình giải thích trong ứng dụng và chủ động bật quyền, Floe mới phân loại thông báo ngay trên máy để gom thông báo khuyến mãi vào một hộp văn bản yên tĩnh, trong khi cuộc gọi, báo thức, tác vụ đang chạy và tin nhắn từ người thật vẫn đi thẳng như bình thường; các preset có dòng nhạc cũng đọc tên bài đang phát qua <code>MediaSessionManager</code>. Nội dung thông báo không bao giờ được ghi vào log và không bao giờ rời khỏi điện thoại.</li>
+  <li><strong>Sự kiện lịch kế tiếp (tùy chọn,</strong> <code>READ_CALENDAR</code><strong>):</strong> Mặc định tắt. Chỉ khi bạn bật dòng lịch, Floe mới đọc tiêu đề và giờ bắt đầu của sự kiện sắp tới trên máy để hiện một dòng chữ nhỏ trên màn hình chính. Dữ liệu lịch không bao giờ bị sửa đổi hay gửi đi đâu.</li>
+  <li><strong>Số bước chân trong ngày (tùy chọn,</strong> <code>ACTIVITY_RECOGNITION</code><strong>):</strong> Mặc định tắt. Chỉ khi bạn bật dòng bước chân, Floe mới đọc cảm biến đếm bước phần cứng của máy. Số bước chân chỉ nằm trên máy.</li>
+  <li><strong>Khóa ứng dụng bằng sinh trắc học (tùy chọn,</strong> <code>USE_BIOMETRIC</code><strong>):</strong> Khi bạn khóa một ứng dụng trong Floe, bước xác thực do hộp thoại <code>BiometricPrompt</code> của hệ điều hành Android xử lý. Dữ liệu vân tay hoặc khuôn mặt không bao giờ rời phần cứng bảo mật của máy và Floe không bao giờ nhìn thấy dữ liệu đó. Khóa này áp dụng cho thao tác mở ứng dụng từ Floe.</li>
+  <li><strong>Trợ năng cho cử chỉ chạm đôi khóa màn hình (tùy chọn,</strong> <code>BIND_ACCESSIBILITY_SERVICE</code><strong>):</strong> Nếu bản cài đặt có tùy chọn này và bạn chủ động đồng ý tại hộp thoại công bố trong ứng dụng, Floe chỉ dùng thao tác hệ thống của Accessibility để khóa màn hình khi chạm đôi vào vùng trống (<code>GLOBAL_ACTION_LOCK_SCREEN</code>) hoặc kéo bảng thông báo khi hãng máy chặn hàm mở tiêu chuẩn (<code>GLOBAL_ACTION_NOTIFICATIONS</code>). Dịch vụ này không đọc nội dung cửa sổ, không nghe sự kiện văn bản hay mật khẩu trên màn hình và không thu thập hay chia sẻ bất kỳ dữ liệu nào.</li>
+</ul>
+
+<h2 lang="vi">2. Kết nối mạng (chỉ hai tính năng)</h2>
+<p lang="vi">Floe không có máy chủ của VietByte. Chỉ hai tính năng sau có kết nối internet:</p>
+<ul lang="vi">
+  <li><strong>Dự báo thời tiết (tùy chọn):</strong> Chỉ khi bạn bật dòng thời tiết trên màn hình chính, Floe gửi yêu cầu HTTPS tới dịch vụ dự báo thời tiết bằng tên thành phố bạn nhập hoặc tọa độ gần đúng (<code>ACCESS_COARSE_LOCATION</code>, không bao giờ xin vị trí chính xác hay vị trí chạy nền) để lấy nhiệt độ/thời tiết hiện tại và lưu tạm trên máy. Yêu cầu không gắn tài khoản, mã quảng cáo hay mã định danh thiết bị.</li>
+  <li><strong>Google Play Billing:</strong> Việc xem giá theo khu vực, mua gói Floe Pro trọn đời một lần và khôi phục giao dịch đã mua được thực hiện qua ứng dụng Google Play Store theo <a href="https://policies.google.com/privacy?hl=vi">Chính sách quyền riêng tư của Google</a>. VietByte không bao giờ thấy thông tin thẻ thanh toán của bạn; Floe chỉ lưu trạng thái đã mở khóa Pro trên máy để dùng được cả khi ngoại tuyến.</li>
+</ul>
+
+<h2 lang="vi">3. Quảng cáo, phân tích và chia sẻ dữ liệu</h2>
+<p lang="vi">Floe không có quảng cáo, không chứa SDK quảng cáo hay phân tích sử dụng, không bán và không chia sẻ dữ liệu người dùng cho mục đích tiếp thị.</p>
+
+<h2 lang="vi">4. Quyền lựa chọn và xóa dữ liệu</h2>
+<ul lang="vi">
+  <li>Bạn có thể tắt bất kỳ quyền tùy chọn nào (Vị trí, Lịch, Hoạt động thể chất, Thông báo, Quyền đọc thông báo, Trợ năng) bất cứ lúc nào trong Cài đặt Android; màn hình chính vẫn hoạt động bình thường.</li>
+  <li>Để xóa toàn bộ dữ liệu trên máy: vào <code>Cài đặt Android &gt; Ứng dụng &gt; Floe &gt; Bộ nhớ &gt; Xóa bộ nhớ</code>, hoặc gỡ cài đặt Floe.</li>
+  <li>Vì VietByte không lưu hồ sơ người dùng trên máy chủ riêng, không có dữ liệu cá nhân nào trên máy chủ của chúng tôi để xóa. Mọi thắc mắc về quyền riêng tư xin gửi về <a href="mailto:admin@vietbyte.tech">admin@vietbyte.tech</a>.</li>
+</ul>
+
+<h2 lang="vi">5. Trẻ em &amp; thay đổi chính sách</h2>
+<p lang="vi">Floe là tiện ích màn hình chính phổ thông, không nhắm tới trẻ em dưới 13 tuổi và không cố ý thu thập thông tin cá nhân của trẻ em. Nếu chính sách này được cập nhật, phiên bản mới sẽ được đăng tại địa chỉ này kèm ngày hiệu lực mới.</p>
+
+<h2 lang="vi">6. Liên hệ</h2>
+<p lang="vi">VietByte &middot; Email: <a href="mailto:admin@vietbyte.tech">admin@vietbyte.tech</a></p>
+
+</main>
+</body>
+</html>
